@@ -1,6 +1,10 @@
 import "./globals.css";
 import { HOLIDAY, SITE_URL, SITE_NAME } from "@/lib/site";
 import { businessJsonLd } from "@/lib/seo";
+import Analytics from "@/components/Analytics";
+
+// Vercel sets this to "production" only for the live site, so previews and localhost are never tracked.
+const IS_LIVE = process.env.VERCEL_ENV === "production";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,7 +37,10 @@ export default function RootLayout({ children }) {
         ))}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {IS_LIVE && <Analytics />}
+      </body>
     </html>
   );
 }
