@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HolidayHoursBox } from "@/components/HolidayHours";
 import SubpageNav from "@/components/SubpageNav";
 import SubpageFooter from "@/components/SubpageFooter";
 import { MENU_SECTIONS, ORDER_ONLINE_URL } from "@/lib/menu";
@@ -223,6 +224,7 @@ export default function MenuPage() {
             </div>
             <div className="visit-row">
               <p className="visit-label">Hours</p>
+              <HolidayHoursBox dark />
               {BUSINESS.hours.map((h) => (
                 <p key={h.short} className="visit-value">{hoursCompact(h)}</p>
               ))}

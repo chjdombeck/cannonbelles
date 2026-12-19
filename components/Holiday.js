@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { HOLIDAY } from "@/lib/site";
+import { HolidayBar } from "@/components/HolidayHours";
 
 // Thin announcement strip shown above the header on every page while HOLIDAY.enabled is true.
 export function PromoBar() {
+  return <HolidayBar fallback={<GiftBar />} />;
+}
+
+function GiftBar() {
   if (!HOLIDAY.enabled) return null;
   return (
     <Link href={HOLIDAY.href} className="promo-bar">

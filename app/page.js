@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HolidayHoursBox } from "@/components/HolidayHours";
 import Link from "next/link";
 import HomeNav from "@/components/HomeNav";
 import HomeFooter from "@/components/HomeFooter";
@@ -322,6 +323,7 @@ export default function HomePage() {
               <h2 className="font-display text-4xl md:text-5xl font-bold text-white mb-8" style={{ letterSpacing: "-0.03em", lineHeight: "1.1" }}>Visit Us in<br /><em>Cannon Falls</em></h2>
               {" "}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+                <HolidayHoursBox dark id="holiday-hours" span />
                 <div style={{ border: "1px solid rgba(255,255,255,0.12)", borderRadius: "3px", padding: "1.5rem" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "1rem" }}>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D91E18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

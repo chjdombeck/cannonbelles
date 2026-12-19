@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HolidayHoursBox } from "@/components/HolidayHours";
 import Link from "next/link";
 import SubpageNav from "@/components/SubpageNav";
 import SubpageFooter from "@/components/SubpageFooter";
@@ -264,6 +265,7 @@ export default function CoffeePage() {
                   </div>
                   <div>
                     <p style={{ fontWeight: "600", fontFamily: "'Inter',sans-serif", color: "#2B2B2B", marginBottom: "0.35rem" }}>Hours</p>
+                    <HolidayHoursBox />
                     {" "}
                     <p style={{ fontSize: "0.875rem", color: "rgba(43,43,43,0.72)", fontFamily: "'Inter',sans-serif", marginBottom: "0.2rem" }}>{hoursAligned(BUSINESS.hours[0])}</p>
                     {" "}
