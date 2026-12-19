@@ -2,6 +2,7 @@ import "./globals.css";
 import { HOLIDAY, SITE_URL, SITE_NAME } from "@/lib/site";
 import { businessJsonLd } from "@/lib/seo";
 import Analytics from "@/components/Analytics";
+import { HolidayHoursFloating } from "@/components/HolidayHours";
 
 // Vercel sets this to "production" only for the live site, so previews and localhost are never tracked.
 const IS_LIVE = process.env.VERCEL_ENV === "production";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
+        <HolidayHoursFloating />
         {IS_LIVE && <Analytics />}
       </body>
     </html>

@@ -118,7 +118,30 @@ html.has-promo { scroll-padding-top: 2.25rem; }
 #holiday-hours { scroll-margin-top: 8rem; }
 @media (max-width: 400px) { .holiday-hours li { flex-direction: column; gap: 0.05rem; } }
 
-/* Top banner while holiday hours are showing */
-.promo-bar-hours { background: #A4161A; }
-.promo-bar-hours .promo-cta { text-decoration-color: rgba(255,255,255,0.7); }
 .holiday-hours-span { grid-column: 1 / -1; margin: 0; padding: 1.1rem 1.25rem 1.15rem; }
+
+/* Floating Holiday Hours tab (components/HolidayHoursTab.js) */
+.hh-tab { position: fixed; left: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 80; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; font-family: 'Inter', sans-serif; }
+.hh-pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.7rem 1.1rem; border-radius: 9999px; background: #A4161A; color: #fff; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; box-shadow: 0 2px 4px rgba(120,14,12,0.25), 0 8px 24px rgba(120,14,12,0.3); transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease, background-color 0.2s ease; }
+.hh-pill:hover { background: #8E1216; transform: translateY(-2px); box-shadow: 0 3px 6px rgba(120,14,12,0.28), 0 12px 28px rgba(120,14,12,0.34); }
+.hh-pill:active { transform: translateY(0) scale(0.97); }
+.hh-pill:focus-visible, .hh-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px #A4161A; }
+.hh-caret { font-size: 0.7rem; transition: transform 0.25s ease; }
+.hh-pill[aria-expanded="true"] .hh-caret { transform: rotate(180deg); }
+.hh-panel { width: min(20.5rem, calc(100vw - 2rem)); padding: 0.95rem 1.05rem 0.9rem; background: #fff; border-radius: 6px; border-top: 3px solid #D91E18; box-shadow: 0 4px 10px rgba(43,43,43,0.12), 0 18px 44px rgba(43,43,43,0.22); transform-origin: bottom left; animation: hh-in 0.25s cubic-bezier(0.34,1.4,0.64,1); }
+.hh-panel[hidden] { display: none; }
+@keyframes hh-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+.hh-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.55rem; }
+.hh-panel-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #BC1914; }
+.hh-close { width: 2rem; height: 2rem; margin: -0.4rem -0.45rem -0.4rem 0; border-radius: 50%; color: rgba(43,43,43,0.72); font-size: 0.9rem; transition: background-color 0.2s ease, color 0.2s ease; }
+.hh-close:hover { background: #F3ECE3; color: #2B2B2B; }
+.hh-close:active { background: #EADFD0; }
+.hh-panel ul { display: grid; gap: 0.35rem; }
+.hh-panel li { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; font-size: 0.875rem; line-height: 1.4; color: #2B2B2B; }
+.hh-day { font-weight: 600; }
+.hh-date { font-weight: 400; color: rgba(43,43,43,0.72); margin-left: 0.2rem; }
+.hh-time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hh-time.is-closed { color: #BC1914; font-weight: 700; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.hh-note { margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid rgba(43,43,43,0.1); font-size: 0.75rem; color: rgba(43,43,43,0.72); }
+@media (max-width: 480px) { .hh-tab { left: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); } .hh-pill { padding: 0.6rem 0.95rem; font-size: 0.75rem; } .hh-panel li { font-size: 0.8125rem; } }
+@media (prefers-reduced-motion: reduce) { .hh-panel { animation: none; } .hh-pill, .hh-caret { transition: none; } }

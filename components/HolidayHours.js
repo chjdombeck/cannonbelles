@@ -1,23 +1,17 @@
-import Link from "next/link";
 import Until from "@/components/Until";
+import HolidayHoursTab from "@/components/HolidayHoursTab";
 import { HOLIDAY_HOURS } from "@/lib/site";
 
 // Holiday hours (from HOLIDAY_HOURS in lib/site.js). Everything here disappears on its own once
 // HOLIDAY_HOURS.until passes: at build time if the date is already gone, otherwise in the visitor's browser.
 export const holidayHoursActive = () => Date.now() < Date.parse(HOLIDAY_HOURS.until);
 
-// Top-banner version (replaces the gift-box line while active).
-export function HolidayBar({ fallback = null }) {
-  if (!holidayHoursActive()) return fallback;
+// Floating tab on every page (bottom-left), see components/HolidayHoursTab.js.
+export function HolidayHoursFloating() {
+  if (!holidayHoursActive()) return null;
   return (
-    <Until until={HOLIDAY_HOURS.until} after={fallback}>
-      <Link href="/#holiday-hours" className="promo-bar promo-bar-hours">
-        <span aria-hidden="true">🎄</span>
-        <span className="promo-full">{HOLIDAY_HOURS.bar}</span>
-        <span className="promo-short">{HOLIDAY_HOURS.barShort}</span>
-        <span className="promo-sep" aria-hidden="true">·</span>
-        <span className="promo-cta">See all →</span>
-      </Link>
+    <Until until={HOLIDAY_HOURS.until}>
+      <HolidayHoursTab />
     </Until>
   );
 }
