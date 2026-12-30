@@ -1,22 +1,21 @@
 import Image from "next/image";
-import { HOLIDAY, SHOP_ALL_URL } from "@/lib/site";
+import { SHOP_ALL_URL } from "@/lib/site";
 import { getGiftBoxes } from "@/lib/gifts";
 import ExternalIcon from "@/components/ExternalIcon";
 
-// Home page "Holiday Shop" section: gift boxes from the CannonBelles Shopify store.
+// Home page "Shop Online" section (year-round): product previews from the CannonBelles Shopify store.
 export default async function GiftBoxes() {
-  if (!HOLIDAY.enabled) return null;
   const boxes = await getGiftBoxes();
   return (
     <section id="gifts" className="gifts-section">
       <div className="gifts-glow" aria-hidden="true"></div>
       <div className="relative max-w-7xl mx-auto">
         <div className="gifts-head">
-          <p className="gifts-label">🎁 The Holiday Shop</p>
+          <p className="gifts-label">Shop Online</p>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-white" style={{ letterSpacing: "-0.03em", lineHeight: "1.1" }}>
-            Give the Gift of<br /><em>Minnesota Cheese</em>
+            Take Home a Taste of<br /><em>Cannon Falls</em>
           </h2>
-          <p className="gifts-intro">Handcrafted in Cannon Falls and packed with local favorites. Order online and share a little CannonBelles this season.</p>
+          <p className="gifts-intro">Award-winning cheese and local favorites, packed into boxes that make a great gift or a treat for yourself. Order anytime from our online store.</p>
         </div>
 
         <div className="gifts-track">

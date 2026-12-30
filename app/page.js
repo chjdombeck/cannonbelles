@@ -58,7 +58,7 @@ export default function HomePage() {
       <div style={{ background: "#D91E18", padding: "0.75rem 1.5rem", textAlign: "center" }}>
         <p className="ribbon" style={{ color: "white", fontFamily: "'Inter',sans-serif", fontSize: "0.6875rem", fontWeight: "600", letterSpacing: "0.2em", textTransform: "uppercase" }}><span>Simple · Local · Delicious&nbsp;·</span>{" "}<span>Cannon Falls, Minnesota</span></p>
       </div>
-      {/* HOLIDAY GIFT BOXES (toggle with HOLIDAY.enabled in lib/site.js) */}
+      {/* SHOP ONLINE: product previews from the Shopify store (year-round) */}
       <GiftBoxes />
       {/* COFFEE & ICE CREAM SECTION */}
       <section id="coffee" className="section-py-lg" style={{ padding: "6rem 0", background: "#F8F5F0", scrollMarginTop: "88px" }}>

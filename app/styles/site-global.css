@@ -145,3 +145,5 @@ html.has-promo { scroll-padding-top: 2.25rem; }
 .hh-note { margin-top: 0.6rem; padding-top: 0.55rem; border-top: 1px solid rgba(43,43,43,0.1); font-size: 0.75rem; color: rgba(43,43,43,0.72); }
 @media (max-width: 480px) { .hh-tab { left: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); } .hh-pill { padding: 0.6rem 0.95rem; font-size: 0.75rem; } .hh-panel li { font-size: 0.8125rem; } }
 @media (prefers-reduced-motion: reduce) { .hh-panel { animation: none; } .hh-pill, .hh-caret { transition: none; } }
+/* While the Holiday Hours tab is showing, leave room under the footer so it never covers the last line */
+@media (max-width: 767px) { body:has(.hh-tab) footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important; } }
