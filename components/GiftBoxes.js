@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { SHOP_ALL_URL } from "@/lib/site";
+import Link from "next/link";
 import { getGiftBoxes } from "@/lib/gifts";
+import { getCurdSettings } from "@/lib/curds";
 import ExternalIcon from "@/components/ExternalIcon";
 
 // Home page "Shop Online" section (year-round): product previews from the CannonBelles Shopify store.
 export default async function GiftBoxes() {
-  const boxes = await getGiftBoxes();
+  const [boxes, curds] = await Promise.all([getGiftBoxes(), getCurdSettings()]);
   return (
     <section id="gifts" className="gifts-section">
       <div className="gifts-glow" aria-hidden="true"></div>
@@ -39,6 +41,22 @@ export default async function GiftBoxes() {
 
         <div className="gifts-foot">
           <a href={SHOP_ALL_URL} target="_blank" rel="noopener" className="btn-primary">Shop All Cheese Online <ExternalIcon /></a>
+        </div>
+
+        {/* Fresh curds for local pickup (status comes from the CannonBelles curd Google Sheet) */}
+        <div className="curd-callout">
+          <div>
+            <p className="curd-callout-title">
+              {curds.takingOrders && <span className="curd-callout-live">Ordering open</span>}
+              Fresh Cheese Curds for Pickup
+            </p>
+            <p className="curd-callout-sub">
+              {curds.takingOrders
+                ? `Made fresh this week in Cannon Falls.${curds.orderBy ? ` Order by ${curds.orderBy}.` : ""}`
+                : "Squeaky-fresh curds, made in small batches. See when the next batch is ready."}
+            </p>
+          </div>
+          <Link href="/curds" className="curd-callout-btn">{curds.takingOrders ? "Order for Pickup" : "See Fresh Curds"} <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

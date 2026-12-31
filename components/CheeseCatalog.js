@@ -93,6 +93,12 @@ export default function CheeseCatalog() {
               <div className={single ? "ch-single" : `ch-grid${g.items.length % 5 === 0 ? " ch-grid-5" : ""}`}>
                 {g.items.map((it) => <CheeseCard key={it.name} item={it} wide={single} />)}
               </div>
+              {g.id === "curds" && (
+                <p className="cat-fundraise">
+                  Want them squeaky-fresh? We make fresh plain curds in small batches for local pickup.{" "}
+                  <Link href="/curds" className="cat-fundraise-link">Order fresh curds →</Link>
+                </p>
+              )}
               {g.id === "gift-boxes" && (
                 <p className="cat-fundraise">
                   Raising money for a school, team, or club? Our gift boxes make a great fundraiser.{" "}
